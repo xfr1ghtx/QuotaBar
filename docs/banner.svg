@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>QuotaBar: Claude Code and Codex CLI quota in the macOS menu bar</title>
+  <defs>
+    <linearGradient id="wallpaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="0.55" stop-color="#231a5c"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d946ef" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#d946ef" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="icon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <clipPath id="canvas">
+      <rect width="1280" height="640" rx="28"/>
+    </clipPath>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <style>
+      .bar { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) both; }
+      .d1 { animation-delay: .2s; } .d2 { animation-delay: .4s; } .d3 { animation-delay: .6s; }
+      @keyframes grow { from { transform: scaleX(0); } }
+      .needle { transform-origin: 124px 216px; animation: sway 2.6s ease-in-out infinite alternate; }
+      @keyframes sway { from { transform: rotate(-38deg); } to { transform: rotate(28deg); } }
+      .muted { fill: #a1a1b5; }
+      .mono { font-family: 'SF Mono', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#canvas)">
+    <!-- Wallpaper -->
+    <rect width="1280" height="640" fill="url(#wallpaper)"/>
+    <circle cx="180" cy="560" r="360" fill="url(#glowBlue)"/>
+    <circle cx="1120" cy="120" r="420" fill="url(#glowPink)"/>
+
+    <!-- Menu bar -->
+    <rect width="1280" height="40" fill="#ffffff" fill-opacity="0.1"/>
+    <g font-size="15" fill="#ffffff">
+      <text x="28" y="26" font-weight="700">Terminal</text>
+      <text x="112" y="26" fill-opacity="0.85">Shell</text>
+      <text x="166" y="26" fill-opacity="0.85">Edit</text>
+      <text x="214" y="26" fill-opacity="0.85">View</text>
+      <text x="267" y="26" fill-opacity="0.85">Window</text>
+      <text x="1252" y="26" text-anchor="end" fill-opacity="0.9">Пт 19 дек. 14:05</text>
+    </g>
+    <!-- Wi-Fi and battery -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round">
+      <path d="M1046 18 a12 12 0 0 1 16 0"/>
+      <path d="M1049.5 22 a7 7 0 0 1 9 0"/>
+      <rect x="1074" y="14" width="26" height="13" rx="3.5"/>
+      <path d="M1103 18.5 v4"/>
+    </g>
+    <circle cx="1054" cy="26" r="1.8" fill="#ffffff" fill-opacity="0.9"/>
+    <rect x="1077" y="17" width="17" height="7" rx="1.5" fill="#ffffff" fill-opacity="0.9"/>
+    <!-- QuotaBar status item, highlighted as if clicked -->
+    <rect x="943" y="6" width="34" height="28" rx="6" fill="#ffffff" fill-opacity="0.22"/>
+    <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+      <path d="M950 26 a10 10 0 0 1 20 0"/>
+      <path d="M960 26 l5 -7"/>
+    </g>
+    <circle cx="960" cy="26" r="2" fill="#ffffff"/>
+
+    <!-- Left: name and tagline -->
+    <rect x="80" y="166" width="88" height="88" rx="22" fill="url(#icon)"/>
+    <g fill="none" stroke-width="7" stroke-linecap="round">
+      <path d="M96 216 a28 28 0 0 1 12 -23" stroke="#22c55e"/>
+      <path d="M115 189.5 a28 28 0 0 1 18 0" stroke="#f59e0b"/>
+      <path d="M140 193 a28 28 0 0 1 12 23" stroke="#ef4444"/>
+    </g>
+    <g class="needle">
+      <path d="M124 216 v-24" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <circle cx="124" cy="216" r="6" fill="#ffffff"/>
+
+    <text x="76" y="340" font-size="74" font-weight="800" fill="#ffffff" letter-spacing="-1.5">QuotaBar</text>
+    <text x="80" y="390" font-size="28" fill="#ffffff" fill-opacity="0.82">Claude Code &amp; Codex CLI quota,</text>
+    <text x="80" y="428" font-size="28" fill="#ffffff" fill-opacity="0.82">right in your macOS menu bar.</text>
+
+    <g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">
+      <rect x="80" y="464" width="146" height="40" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="153" y="490">no network</text>
+      <rect x="240" y="464" width="134" height="40" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="307" y="490">no tokens</text>
+      <rect x="388" y="464" width="164" height="40" rx="20" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="470" y="490">multi-account</text>
+    </g>
+
+    <!-- Right: the menu window (sample data) -->
+    <g filter="url(#shadow)">
+      <rect x="720" y="52" width="480" height="556" rx="16" fill="#1c1b29" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.16"/>
+    </g>
+
+    <g font-size="17" fill="#ffffff">
+      <!-- Account 1 -->
+      <text x="746" y="92"><tspan font-size="22" font-weight="700">Личный</tspan><tspan dx="10" font-size="15" class="muted">Claude</tspan></text>
+      <text x="1174" y="92" text-anchor="end" font-size="14" class="muted mono">~/.claude</text>
+      <circle cx="752" cy="113" r="6" fill="none" stroke="#a1a1b5" stroke-width="1.5"/>
+      <path d="M752 109.5 v3.5 h3" fill="none" stroke="#a1a1b5" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="766" y="118" font-size="14" class="muted">актуально на 14:05</text>
+
+      <text x="746" y="156">Сессия (5 ч)</text>
+      <text x="1174" y="156" text-anchor="end" font-weight="700" fill="#4ade80">осталось 72%</text>
+      <rect x="746" y="168" width="428" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+      <rect class="bar d1" x="746" y="168" width="308" height="8" rx="4" fill="#4ade80"/>
+      <text x="746" y="198" font-size="14" class="muted">сброс через 2 ч 18 мин</text>
+
+      <text x="746" y="236">Неделя</text>
+      <text x="1174" y="236" text-anchor="end" font-weight="700" fill="#fbbf24">осталось 41%</text>
+      <rect x="746" y="248" width="428" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+      <rect class="bar d2" x="746" y="248" width="175" height="8" rx="4" fill="#fbbf24"/>
+      <text x="746" y="278" font-size="14" class="muted">сброс Чт, 25 дек., 15:00</text>
+
+      <rect x="746" y="301" width="18" height="13" rx="2.5" fill="none" stroke="#a1a1b5" stroke-width="1.5"/>
+      <path d="M746 306 h18" stroke="#a1a1b5" stroke-width="1.5"/>
+      <text x="774" y="313" font-size="16">Списание 6 янв.</text>
+      <text x="1174" y="313" text-anchor="end" font-size="14" class="muted">через 18 дн.</text>
+
+      <path d="M746 338 h428" stroke="#ffffff" stroke-opacity="0.12"/>
+
+      <!-- Account 2 -->
+      <text x="746" y="376"><tspan font-size="22" font-weight="700">Рабочий</tspan><tspan dx="10" font-size="15" class="muted">Codex · Pro</tspan></text>
+      <text x="1174" y="376" text-anchor="end" font-size="14" class="muted mono">~/.codex</text>
+      <circle cx="752" cy="397" r="6" fill="none" stroke="#a1a1b5" stroke-width="1.5"/>
+      <path d="M752 393.5 v3.5 h3" fill="none" stroke="#a1a1b5" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="766" y="402" font-size="14" class="muted">актуально на 13:52</text>
+
+      <text x="746" y="440">Неделя</text>
+      <text x="1174" y="440" text-anchor="end" font-weight="700" fill="#f87171">осталось 12%</text>
+      <rect x="746" y="452" width="428" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+      <rect class="bar d3" x="746" y="452" width="51" height="8" rx="4" fill="#f87171"/>
+      <text x="746" y="482" font-size="14" class="muted">сброс через 17 ч 18 мин</text>
+
+      <rect x="746" y="505" width="18" height="13" rx="2.5" fill="none" stroke="#a1a1b5" stroke-width="1.5"/>
+      <path d="M746 510 h18" stroke="#a1a1b5" stroke-width="1.5"/>
+      <text x="774" y="517" font-size="16">Списание 9 янв.</text>
+      <text x="1174" y="517" text-anchor="end" font-size="14" class="muted">через 21 дн.</text>
+
+      <path d="M746 542 h428" stroke="#ffffff" stroke-opacity="0.12"/>
+
+      <!-- Footer -->
+      <text x="746" y="580" font-size="15" class="muted">Настроить</text>
+      <path d="M1106 569 a6.5 6.5 0 1 0 2.5 5" fill="none" stroke="#a1a1b5" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M1104 564.5 l4.5 4.5 l-5.5 1.5" fill="none" stroke="#a1a1b5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="1174" y="580" text-anchor="end" font-size="15" class="muted">Выйти</text>
+    </g>
+  </g>
+</svg>

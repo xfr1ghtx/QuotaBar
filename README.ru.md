@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="QuotaBar: остаток лимитов Claude Code и Codex CLI в строке меню macOS" width="100%">
+</p>
+
 # QuotaBar
 
 [English](README.md) · **Русский**
